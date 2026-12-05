@@ -190,6 +190,10 @@ main {
   overflow: hidden;
   background: linear-gradient(rgba(10, 25, 41, 0.75), rgba(10, 25, 41, 0.6)), 
               url('photo-1448375240586-882707db888b_hero.jpg');
+  /* Smaller WebP where supported; browsers without image-set type() keep the JPEG above */
+  background-image: linear-gradient(rgba(10, 25, 41, 0.75), rgba(10, 25, 41, 0.6)),
+              image-set(url('photo-1448375240586-882707db888b_hero.webp') type('image/webp'),
+                        url('photo-1448375240586-882707db888b_hero.jpg') type('image/jpeg'));
   background-size: cover;
   background-position: center;
   color: var(--bg-white);
@@ -333,8 +337,9 @@ footer {
 }
 .footer-info { margin-bottom: 1rem; }
 .footer-legal { font-size: 0.85rem; }
-.footer-legal a { color: inherit; text-decoration: none; }
-.footer-legal a:hover { text-decoration: underline; }
+.footer-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer-legal a:hover { color: var(--navy-primary); }
+.footer-company { font-size: 0.85rem; font-style: italic; }
 
 /* 10. MOBILE RESPONSIVENESS */
 @media (max-width: 768px) {
@@ -428,6 +433,7 @@ footer {
 .alert-box h3 { color: #991b1b; font-size: 1.1rem; margin-bottom: 0.5rem; display: flex; align-items: center; }
 .alert-box h3::before {
   content: '!';
+  content: '!' / '';  /* decorative: hidden from screen readers where supported */
   display: inline-block;
   width: 24px; height: 24px;
   background: #ef4444; color: white;
@@ -443,11 +449,11 @@ footer {
   gap: 2rem;
 }
 .location-card {
-  background: white;
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: var(--shadow-soft);
-  border: 1px solid #e2e8f0;
+  background: var(--bg-white);
+  padding: 2.25rem 2.25rem 2rem;
+  border-radius: 2px;
+  border: 1px solid #e7e2d8;
+  box-shadow: 0 1px 2px rgba(10, 25, 41, 0.04), 0 12px 32px -18px rgba(10, 25, 41, 0.18);
   margin-bottom: 2rem;
 }
 .contact-info .location-card:last-child,
@@ -467,28 +473,39 @@ footer {
   margin-bottom: 0;
 }
 
-/* NHS vs Private site colour-coding (used on both the "Get in Touch"
-   cards and the Practice Locations cards below them) */
-.location-card--nhs {
-  border-left: 4px solid var(--nhs-blue);
+/* Card headings: the NHS / Private tag sits above the title as a small
+   letter-spaced eyebrow, with a short gold rule beneath the title.
+   (column-reverse puts the tag first visually; ::before becomes the rule.) */
+.location-card h3 {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
 }
-.location-card--private {
-  border-left: 4px solid var(--navy-primary);
+.location-card h3::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--gold-accent);
+  margin-top: 1rem;
 }
 .tag {
   display: inline-block;
-  font-size: 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding: 0.15rem 0.5rem;
-  border-radius: 3px;
-  margin-left: 0.4rem;
-  vertical-align: middle;
-  color: #fff;
+  margin: 0 0 0.6rem 0;
+  padding: 0;
+  background: none;
+  line-height: 1.4;
 }
-.tag-nhs { background: var(--nhs-blue); }
-.tag-private { background: var(--navy-primary); }
+.tag-nhs { color: var(--nhs-blue); }
+.tag-private { color: #8A6A35; } /* deep gold, AA contrast on white */
 
 @media (max-width: 768px) {
   .bio-grid { grid-template-columns: 1fr; } 
@@ -551,10 +568,18 @@ section[id] { scroll-margin-top: 90px; }
   font-weight: 700;
 }
 .skip-link:focus { top: 1rem; }
+/* Navy ring on light backgrounds (gold was only 2.4:1 on white;
+   WCAG 1.4.11 needs 3:1). Gold kept on the dark areas, where it passes. */
 a:focus-visible {
-  outline: 3px solid var(--gold-accent);
+  outline: 3px solid var(--navy-primary);
   outline-offset: 3px;
   border-radius: 2px;
+}
+.top-bar a:focus-visible,
+.hero-banner a:focus-visible,
+.page-header a:focus-visible,
+.skip-link:focus-visible {
+  outline-color: var(--gold-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
