@@ -590,3 +590,93 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 13. HERO EYEBROW, APPOINTMENT ROUTES, BIO WITHOUT PHOTO (Dec 2026) */
+.hero-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  margin: 0 0 1rem 0;
+}
+
+.section-intro {
+  max-width: 720px;
+  margin: 0 0 2.5rem 0;
+}
+.section-intro h2 { font-size: 2rem; margin-bottom: 0.75rem; }
+.section-intro h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--gold-accent);
+  margin-top: 1rem;
+}
+.section-intro p { color: var(--text-light); margin: 0; }
+
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+.route-card {
+  background: var(--bg-white);
+  padding: 2.5rem 2.5rem 2.25rem;
+  border: 1px solid #e7e2d8;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(10, 25, 41, 0.04), 0 12px 32px -18px rgba(10, 25, 41, 0.18);
+}
+.route-card h3 { font-size: 1.45rem; font-weight: 600; margin-bottom: 1.5rem; }
+.route-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 0.6rem 0;
+}
+.route-label--private { color: #8A6A35; }
+.route-label--nhs { color: var(--nhs-blue); }
+
+.route-steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+}
+.route-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 1.1rem 2.75rem;
+  color: var(--text-main);
+}
+.route-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.15rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--gold-accent);
+}
+.route-steps strong { display: block; color: var(--navy-dark); }
+
+.route-note {
+  font-size: 0.92rem;
+  color: var(--text-light);
+  margin: 0 0 0.75rem 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid #efebe3;
+}
+.route-note + .route-note { border-top: none; padding-top: 0; }
+.route-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.bio-grid--no-photo { grid-template-columns: 1fr; max-width: 760px; }
