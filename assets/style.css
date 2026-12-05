@@ -680,3 +680,89 @@ a:focus-visible {
 }
 
 .bio-grid--no-photo { grid-template-columns: 1fr; max-width: 760px; }
+
+/* 14. SPECIALIST TREATMENTS LIST AND PROFILE LINKS (Dec 2026) */
+.treatment-list {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  background: var(--bg-white);
+  border: 1px solid #e7e2d8;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(10, 25, 41, 0.04), 0 12px 32px -18px rgba(10, 25, 41, 0.18);
+}
+.treatment-group { padding: 2rem 2rem 1.5rem; }
+.treatment-group + .treatment-group { border-left: 1px solid #efebe3; }
+.treatment-group ul { list-style: none; padding: 0; margin: 0; }
+.treatment-group li { padding: 0 0 1.1rem 0; }
+.treatment-group li + li { border-top: 1px solid #efebe3; padding-top: 1.1rem; }
+.t-name {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--navy-dark);
+  line-height: 1.3;
+  margin-bottom: 0.3rem;
+}
+.t-note { display: block; font-size: 0.9rem; color: var(--text-light); line-height: 1.55; }
+
+.referrer-line {
+  margin: 1.5rem 0 0 0;
+  font-size: 0.92rem;
+  color: var(--text-light);
+}
+.referrer-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--navy-primary);
+  margin-right: 0.75rem;
+}
+.referrer-line .text-link { font-size: inherit; }
+
+@media (max-width: 860px) {
+  .treatment-list { grid-template-columns: 1fr; }
+  .treatment-group + .treatment-group { border-left: none; border-top: 1px solid #efebe3; }
+}
+
+.profiles { margin-top: 2rem; }
+.profiles-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8A6A35;
+  margin: 0 0 0.9rem 0;
+}
+.profile-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+.profile-list a {
+  display: block;
+  height: 100%;
+  padding: 0.9rem 1.1rem 0.85rem;
+  background: var(--bg-white);
+  border: 1px solid #e7e2d8;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.profile-list a:hover {
+  border-color: var(--gold-accent);
+  box-shadow: 0 10px 24px -16px rgba(10, 25, 41, 0.3);
+}
+.p-org {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--navy-dark);
+}
+.p-org::after { content: ' \2197'; content: ' \2197' / ''; font-family: var(--font-body); font-size: 0.8rem; color: var(--gold-accent); }
+.p-kind { display: block; font-size: 0.8rem; color: var(--text-light); }
